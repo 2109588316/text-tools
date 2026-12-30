@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "text-tools"
+version = "0.1.0"
+description = "中文文本统计命令行小工具：统计汉字、英文单词、数字、标点、行数、段落数，并找出高频词。"
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["chinese", "text", "statistics", "cli", "中文", "文本统计"]
+classifiers = [
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Text Processing",
+]
+dependencies = [
+    "jieba>=0.42.1,<0.43",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+text-tools = "text_tools.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
